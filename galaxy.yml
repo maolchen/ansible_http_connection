@@ -1,0 +1,15 @@
+namespace: ansible_http
+name: http_connection
+version: 1.0.0
+readme: README.md
+authors:
+  - Ansible HTTP Team
+description: HTTP connection plugin for Ansible - enables playbook execution over HTTP/HTTPS instead of SSH
+license:
+  - MIT
+tags:
+  - http
+  - connection
+  - networking
+  - agent
+repository: https://github.com/ansible-http/ansible-http-connection

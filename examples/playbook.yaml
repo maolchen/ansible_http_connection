@@ -1,0 +1,63 @@
+---
+- name: Test HTTP Connection Plugin
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Raw command test
+      ansible.builtin.raw: echo "Hello from HTTP connection"
+      register: raw_result
+      changed_when: false
+
+    - name: Show raw result
+      ansible.builtin.debug:
+        var: raw_result.stdout_lines
+
+    - name: Shell command test
+      ansible.builtin.shell: |
+        echo "OS: $(uname -s)"
+        echo "Arch: $(uname -m)"
+        echo "Date: $(date)"
+      register: shell_result
+      changed_when: false
+
+    - name: Show shell result
+      ansible.builtin.debug:
+        var: shell_result.stdout_lines
+
+    - name: Ping test
+      ansible.builtin.ping:
+
+    - name: Command module test
+      ansible.builtin.command: cat /etc/os-release
+      register: os_result
+      changed_when: false
+
+    - name: Show OS info
+      ansible.builtin.debug:
+        var: os_result.stdout_lines
+
+    - name: Create a test file
+      ansible.builtin.copy:
+        dest: /tmp/ansible-http-test.txt
+        content: "This file was created via HTTP connection plugin!\n"
+        mode: "0644"
+
+    - name: Read the test file back
+      ansible.builtin.command: cat /tmp/ansible-http-test.txt
+      register: file_result
+      changed_when: false
+
+    - name: Show file content
+      ansible.builtin.debug:
+        var: file_result.stdout
+
+    - name: Fetch file test
+      ansible.builtin.fetch:
+        src: /tmp/ansible-http-test.txt
+        dest: /tmp/fetched/
+        flat: true
+      register: fetch_result
+
+    - name: Show fetch result
+      ansible.builtin.debug:
+        var: fetch_result

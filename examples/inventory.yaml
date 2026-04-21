@@ -1,0 +1,7 @@
+all:
+  hosts:
+    localhost:
+      ansible_connection: http
+      ansible_http_url: "http://127.0.0.1:8443"
+      ansible_http_token: "test-token-123"
+      ansible_http_validate_certs: false
